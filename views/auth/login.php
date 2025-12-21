@@ -1,6 +1,7 @@
 <?php
 include __DIR__ . '/../../config.php';
-
+require_once(__DIR__ . '/../../helpers/AppManager.php');
+$sm = AppManager::getSM();
 ?>
 
 
@@ -48,7 +49,7 @@ include __DIR__ . '/../../config.php';
     <!-- Page -->
     <link rel="stylesheet" href="<?= asset('assets/vendor/css/pages/page-auth.css') ?>" />
     <!-- Helpers -->
-    <script src="assets/vendor/js/helpers.js"></script>
+    <script src="<?= asset('assets/vendor/js/helpers.js') ?>"></script>
 
     <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
@@ -95,20 +96,20 @@ include __DIR__ . '/../../config.php';
                                                         <mask id="mask-2" fill="white">
                                                             <use xlink:href="#path-1"></use>
                                                         </mask>
-                                                        <use fill="#696cff" xlink:href="#path-1"></use>
+                                                        <use fill="#ff6969ff" xlink:href="#path-1"></use>
                                                         <g id="Path-3" mask="url(#mask-2)">
-                                                            <use fill="#696cff" xlink:href="#path-3"></use>
+                                                            <use fill="#ed0202ff" xlink:href="#path-3"></use>
                                                             <use fill-opacity="0.2" fill="#FFFFFF" xlink:href="#path-3"></use>
                                                         </g>
                                                         <g id="Path-4" mask="url(#mask-2)">
-                                                            <use fill="#696cff" xlink:href="#path-4"></use>
+                                                            <use fill="#da0000ff" xlink:href="#path-4"></use>
                                                             <use fill-opacity="0.2" fill="#FFFFFF" xlink:href="#path-4"></use>
                                                         </g>
                                                     </g>
                                                     <g
                                                         id="Triangle"
                                                         transform="translate(19.000000, 11.000000) rotate(-300.000000) translate(-19.000000, -11.000000) ">
-                                                        <use fill="#696cff" xlink:href="#path-5"></use>
+                                                        <use fill="#f7006bff" xlink:href="#path-5"></use>
                                                         <use fill-opacity="0.2" fill="#FFFFFF" xlink:href="#path-5"></use>
                                                     </g>
                                                 </g>
@@ -116,31 +117,39 @@ include __DIR__ . '/../../config.php';
                                         </g>
                                     </svg>
                                 </span>
-                                <span class="app-brand-text demo text-body fw-bolder">ToothCare</span>
+                                <span class="app-brand-text demo text-body fw-bolder">TCD Clinic</span>
                             </a>
                         </div>
                         <!-- /Logo -->
                         <h4 class="mb-2">Welcome to TCD Clinic👋</h4>
                         <p class="mb-4">Please sign-in to your account and start the adventure</p>
 
-                        <form id="formAuthentication" class="mb-3" action="index.html" method="POST">
+                        <?php
+                        // Display error message if exists
+                        $error = $sm->getAttribute('error');
+
+                        if ($error) {
+                            echo '<div class="alert alert-danger alert-dismissible" role="alert">';
+                            echo htmlspecialchars($error);
+                            echo '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+                            echo '</div>';
+                            $sm->removeAttribute('error');
+                        }
+                        ?>
+
+                        <form id="formAuthentication" class="mb-3" action="<?= url('services/auth.php') ?>" method="POST">
                             <div class="mb-3">
-                                <label for="email" class="form-label">Email or Username</label>
+                                <label for="email" class="form-label">Email</label>
                                 <input
                                     type="text"
                                     class="form-control"
                                     id="email"
-                                    name="email-username"
-                                    placeholder="Enter your email or username"
+                                    name="email"
+                                    value="<?= isset($_COOKIE['remember_email']) ? htmlspecialchars($_COOKIE['remember_email']) : '' ?>"
+                                    placeholder="Enter your email"
                                     autofocus />
                             </div>
                             <div class="mb-3 form-password-toggle">
-                                <div class="d-flex justify-content-between">
-                                    <label class="form-label" for="password">Password</label>
-                                    <a href="auth-forgot-password-basic.html">
-                                        <small>Forgot Password?</small>
-                                    </a>
-                                </div>
                                 <div class="input-group input-group-merge">
                                     <input
                                         type="password"
@@ -154,7 +163,7 @@ include __DIR__ . '/../../config.php';
                             </div>
                             <div class="mb-3">
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="remember-me" />
+                                    <input <?= isset($_COOKIE['remember_email']) ? 'checked' : '' ?> class="form-check-input" type="checkbox" id="remember-me" name="remember" />
                                     <label class="form-check-label" for="remember-me"> Remember Me </label>
                                 </div>
                             </div>
@@ -179,15 +188,8 @@ include __DIR__ . '/../../config.php';
     <script src="<?= asset('assets/vendor/js/menu.js') ?>"></script>
     <!-- endbuild -->
 
-    <!-- Vendors JS -->
-
     <!-- Main JS -->
     <script src="<?= asset('assets/js/main.js') ?>"></script>
-
-    <!-- Page JS -->
-
-    <!-- Place this tag in your head or just before your close body tag. -->
-    <script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 
 </html>

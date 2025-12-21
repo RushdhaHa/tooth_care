@@ -2,7 +2,7 @@
 define('DB_HOST', 'localhost');
 define('DB_USERNAME', 'root');
 define('DB_PASSWORD', '');
-define('DB_NAME', 'tcd-clinic');
+define('DB_NAME', 'tooth_care');
 
 define('BASE_PATH', __DIR__);
 define('CURRENT_DOMAIN', current_domain());
@@ -13,7 +13,7 @@ date_default_timezone_set('Asia/Colombo');
 
 function current_domain()
 {
-    return protocol() . $_SERVER['HTTP_HOST'] . '/tcd-clinic';
+    return protocol() . $_SERVER['HTTP_HOST'] . '/tooth_care';
 }
 
 function currentUrl()
@@ -62,19 +62,6 @@ function pr($data, $comment = '')
 
     print_r($data);
     print('</pre>');
-}
-
-function getDays()
-{
-    return [
-        'monday',
-        'tuesday',
-        'wednesday',
-        'thursday',
-        'friday',
-        'saturday',
-        'sunday'
-    ];
 }
 
 // Function to generate a random string
